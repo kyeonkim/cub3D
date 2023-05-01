@@ -6,6 +6,8 @@
 # include "mlx.h"
 # include <stdlib.h>
 # include <stdio.h>
+# include <math.h>
+
 
 typedef struct s_img
 {
@@ -34,12 +36,12 @@ typedef struct s_screen
 	int		C;
     void	*mlx;
 	void	*win;
-	double	posX;
-	double	posY;
-	double	dirX;
-	double	dirY;
-	double	planeX;
-	double	planeY;
+	double	posH;
+	double	posW;
+	double	dirH;
+	double	dirW;
+	double	planeH;
+	double	planeW;
 } t_screen;
 
 #endif
