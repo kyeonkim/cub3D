@@ -8,32 +8,31 @@ void	my_mlx_pixel_put(t_img *data, int w, int h, int color)
 	*(unsigned int*)dst = color;
 }
 
+void	ft_draw_back_ground(t_img *bg, int h, int color)
+{
+	int w;
+
+	w = 0;
+	while (w < SCREEN_WIDTH)
+	{
+		my_mlx_pixel_put(bg, w, h, color);
+		w++;
+	}
+}
+
 void	ft_set_back_ground(t_screen *screen, t_img *bg)
 {
 	int h;
-	int w;
 
 	bg->img = mlx_new_image(screen->mlx, SCREEN_WIDTH, SCREEN_HEIGHT);
 	bg->addr = mlx_get_data_addr(bg->img, &bg->bp, &bg->line, &bg->endian);
 	h = 0;
-	while (h < SCREEN_HEIGHT / 2)
-	{
-		w = 0;
-		while (w < SCREEN_WIDTH)
-		{
-			my_mlx_pixel_put(bg, w, h, screen->C);
-			w++;
-		}
-		h++;
-	}
 	while (h < SCREEN_HEIGHT)
 	{
-		w = 0;
-		while (w < SCREEN_WIDTH)
-		{
-			my_mlx_pixel_put(bg, w, h, screen->F);
-			w++;
-		}
+		if (h < SCREEN_HEIGHT / 2)
+			ft_draw_back_ground(bg, h, screen->C);
+		else
+			ft_draw_back_ground(bg, h, screen->F);
 		h++;
 	}
 }
@@ -72,17 +71,14 @@ void ft_raycasting(t_screen *sc)
 		camera = (2 * w / (double)SCREEN_WIDTH) - 1; //H-coordinate in camera space
       	rayDirH = sc->dirH + sc->planeH * camera;
       	rayDirW = sc->dirW + sc->planeW * camera;
-
 		mapH = (int)sc->posH;
 		mapW = (int)sc->posW;
-
 		//예외처리 필요 (rayDirH == 0) (rayDirW == 0)
-		// deltaDistH = fabs(1 / rayDirH);
-		// deltaDistW = fabs(1 / rayDirW);
-
-		deltaDistH = (rayDirW == 0) ? 0 : ((rayDirH == 0) ? 1 : fabs(1 / rayDirH));
-      	deltaDistW = (rayDirH == 0) ? 0 : ((rayDirW == 0) ? 1 : fabs(1 / rayDirW));
-
+		deltaDistH = fabs(1 / rayDirH);
+		deltaDistW = fabs(1 / rayDirW);
+		// deltaDistH = (rayDirW == 0) ? 0 : ((rayDirH == 0) ? 1 : fabs(1 / rayDirH));
+      	// deltaDistW = (rayDirH == 0) ? 0 : ((rayDirW == 0) ? 1 : fabs(1 / rayDirW));
+		//ft_ray_init
 		if (rayDirH < 0)
 		{
 			stepH = -1;
@@ -103,8 +99,7 @@ void ft_raycasting(t_screen *sc)
 			stepW = 1;
 			sideDistW = (mapW + 1.0 - sc->posW) * deltaDistW;
 		}
-
-
+		// ft_check_hit
 		hit = 0;
 		while (hit == 0)
 		{
@@ -123,6 +118,7 @@ void ft_raycasting(t_screen *sc)
 			if (sc->map_pointer[mapH * sc->map_width + mapW] == '1')
 				hit = 1;
 		}
+		// ft_get_height
 		if (side == 0)
 			perpWallDist = (mapH - sc->posH + (1 - stepH) / 2) / rayDirH;
       	else
@@ -136,13 +132,7 @@ void ft_raycasting(t_screen *sc)
 		int drawEnd = lineHeight / 2 + SCREEN_HEIGHT / 2;
 		if (drawEnd >= SCREEN_HEIGHT)
 			drawEnd = SCREEN_HEIGHT - 1;
-
-		if (camera == 0)
-		{
-			printf("%f, %f, %f, %f\n", sc->dirH, sc->dirW, sc->planeH, sc->planeW);
-			printf("%f, %d\n", perpWallDist, lineHeight);
-			printf("%d, %d\n", drawStart, drawEnd);
-		}
+		// ft_draw_wall
 		if (side)//east~west
 		{
 			if (rayDirW > 0)//east
@@ -199,39 +189,55 @@ void	ft_turn_angle(t_screen *sc, double angle)
 	sc->planeW = temp_w;
 }
 
-void	ft_move(t_screen *sc, double new_h, double new_w)
+void	ft_set_step(t_screen *sc, int key, double *move, double *check)
 {
-	int	h;
-	int	w;
+	move[H] = sc->posH + sc->planeH * STEP_SIZE;
+	move[W] = sc->posW + sc->planeW * STEP_SIZE;
+	check[H] = sc->posH + sc->planeH * (STEP_SIZE + BUMP_SIZE);
+	check[W] = sc->posW + sc->planeW * (STEP_SIZE + BUMP_SIZE);
+	if (key == UP)
+	{
+		move[H] = sc->posH + sc->dirH * STEP_SIZE;
+		move[W] = sc->posW + sc->dirW * STEP_SIZE;
+		check[H] = sc->posH + sc->dirH * (STEP_SIZE + BUMP_SIZE);
+		check[W] = sc->posW + sc->dirW * (STEP_SIZE + BUMP_SIZE);
+	}
+	else if (key == DOWN)
+	{
+		move[H] = sc->posH - sc->dirH * STEP_SIZE;
+		move[W] = sc->posW - sc->dirW * STEP_SIZE;
+		check[H] = sc->posH - sc->dirH * (STEP_SIZE + BUMP_SIZE);
+		check[W] = sc->posW - sc->dirW * (STEP_SIZE + BUMP_SIZE);
+	}
+	else if (key == LEFT)
+	{
+		move[H] = sc->posH - sc->planeH * STEP_SIZE;
+		move[W] = sc->posW - sc->planeW * STEP_SIZE;
+		check[H] = sc->posH - sc->planeH * (STEP_SIZE + BUMP_SIZE);
+		check[W] = sc->posW - sc->planeW * (STEP_SIZE + BUMP_SIZE);
+	}
+}
 
-	h = (int)new_h;
-	w = (int)new_w;
-	if (h == new_h && w == new_w)//4 wall check
-	{
-		if (sc->map_pointer[h * sc->map_width + w] == WALL || \
-			sc->map_pointer[h * sc->map_width + w - 1] == WALL || \
-			sc->map_pointer[(h - 1) * sc->map_width + w] == WALL || \
-			sc->map_pointer[(h - 1) * sc->map_width + w - 1] == WALL)
-			return ;
-	}
-	else if (h == new_h)
-	{
-		if (sc->map_pointer[h * sc->map_width + w] == WALL || \
-			sc->map_pointer[(h - 1) * sc->map_width + w] == WALL)
-			return ;
-	}
-	else if (w == new_w)
-	{
-		if (sc->map_pointer[h * sc->map_width + w] == WALL || \
-			sc->map_pointer[h * sc->map_width + w - 1] == WALL)
-			return ;
-	}
+void	ft_move(t_screen *sc, int key)
+{
+	double	move[2];
+	double	check[2];
+
+	ft_set_step(sc, key, move, check);
+
+	// printf("round: %d %d\n", h, w);
+	// printf("check h : %.50f\n", check[H]);
+	// printf("check w : %.50f\n", check[W]);
 	//if new_pos is in WALL
-	if (sc->map_pointer[(int)(new_h) * sc->map_width + (int)new_w] == WALL)
+	if (sc->map_pointer[(int)check[H] * sc->map_width + (int)check[W]] == WALL)
+	{
+		// printf("WALL!!!\n");
 		return ;
-	//OK to go
-	sc->posH = new_h;
-	sc->posW = new_w;
+	}
+	sc->posH = move[H];
+	sc->posW = move[W];
+	// printf("move h : %.50f\n", move[H]);
+	// printf("move w : %.50f\n", move[W]);
 }
 
 int	deal_key(int key, t_screen *sc)
@@ -240,14 +246,7 @@ int	deal_key(int key, t_screen *sc)
 		red_button (sc);
 	else if (key == UP || key == DOWN || key == LEFT || key == RIGHT)
 	{
-		if (key == UP)
-			ft_move(sc, sc->posH + sc->dirH * STEP_SIZE, sc->posW + sc->dirW * STEP_SIZE);
-		else if (key == DOWN)
-			ft_move(sc, sc->posH - sc->dirH * STEP_SIZE, sc->posW - sc->dirW * STEP_SIZE);
-		else if (key == LEFT)
-			ft_move(sc, sc->posH - sc->planeH * STEP_SIZE, sc->posW - sc->planeW * STEP_SIZE);
-		else
-			ft_move(sc, sc->posH + sc->planeH * STEP_SIZE, sc->posW + sc->planeW * STEP_SIZE);
+		ft_move(sc, key);
 		ft_draw_screen(sc);
 	}
 	else if (key == TURN_L || key == TURN_R)
@@ -264,7 +263,6 @@ int	deal_key(int key, t_screen *sc)
 int	main(void)
 {
 	// temp data =============================
-	// char map[] = "1111111001100011000111111";
 	char map[] = "1111111100000110000011001001100000110000011111111";
 	// 1111111
 	// 1000001
@@ -273,23 +271,10 @@ int	main(void)
 	// 1000001
 	// 100N001
 	// 1111111
-
-	// char map[] = "111111111110000000011000010001100000000110N000000110000000011111111111";
-	// map = {
-	// 	1111111111
-	// 	1000000001
-	// 	1000010001
-	// 	1000000001
-	// 	10000N0001
-	// 	1000000001
-	// 	1111111111
-	// }
 	t_screen screen;
 	
 	screen.C = 0x0024BED5;
 	screen.F = 0x0020BD3A;
-	// screen.map_width = 10;
-	// screen.map_height = 7;
 	screen.map_width = 7;
 	screen.map_height = 7;
 	screen.map_pointer = map;
@@ -322,3 +307,11 @@ int	main(void)
 	//print screen
 	mlx_loop(screen.mlx);
 }
+/*
+if (camera == 0)
+{
+	printf("%f, %f, %f, %f\n", sc->dirH, sc->dirW, sc->planeH, sc->planeW);
+	printf("%f, %d\n", perpWallDist, lineHeight);
+	printf("%d, %d\n", drawStart, drawEnd);
+}
+*/

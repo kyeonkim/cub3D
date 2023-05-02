@@ -8,9 +8,9 @@
 
 # define SCREEN_WIDTH 640
 # define SCREEN_HEIGHT 320
-# define STEP_SIZE 0.5
+# define STEP_SIZE 0.1
 # define TURN_SIZE (M_PI / 4)
-# define BUMP_SIZE 0.25
+# define BUMP_SIZE 0.1
 
 # define UP 13
 # define DOWN 1
@@ -22,12 +22,31 @@
 # define ON_DESTROY 17
 
 # define WALL '1'
+# define H		0
+# define W		1
 
 # define C_N 0x0003353 //파랑
 # define C_S 0x0005300 //초록
 # define C_E 0x0330000 //빨강
 # define C_W 0x0535300 //겨자
 
+typedef struct s_ray
+{
+	double	camera;
+	double	rayDirH;
+	double	rayDirW;
+	int		mapH;
+	int		mapW;
+	double	sideDistH;
+    double	sideDistW;
+	double	deltaDistH;
+    double	deltaDistW;
+	double	perpWallDist;
+	int		stepH;
+    int		stepW;
+	int		hit;
+    int		side;
+} t_ray;
 
 typedef struct s_img
 {
