@@ -189,55 +189,73 @@ void	ft_turn_angle(t_screen *sc, double angle)
 	sc->planeW = temp_w;
 }
 
-void	ft_set_step(t_screen *sc, int key, double *move, double *check)
+t_vector	ft_create_vector(double h, double w)
 {
-	move[H] = sc->posH + sc->planeH * STEP_SIZE;
-	move[W] = sc->posW + sc->planeW * STEP_SIZE;
-	check[H] = sc->posH + sc->planeH * (STEP_SIZE + BUMP_SIZE);
-	check[W] = sc->posW + sc->planeW * (STEP_SIZE + BUMP_SIZE);
-	if (key == UP)
-	{
-		move[H] = sc->posH + sc->dirH * STEP_SIZE;
-		move[W] = sc->posW + sc->dirW * STEP_SIZE;
-		check[H] = sc->posH + sc->dirH * (STEP_SIZE + BUMP_SIZE);
-		check[W] = sc->posW + sc->dirW * (STEP_SIZE + BUMP_SIZE);
-	}
-	else if (key == DOWN)
-	{
-		move[H] = sc->posH - sc->dirH * STEP_SIZE;
-		move[W] = sc->posW - sc->dirW * STEP_SIZE;
-		check[H] = sc->posH - sc->dirH * (STEP_SIZE + BUMP_SIZE);
-		check[W] = sc->posW - sc->dirW * (STEP_SIZE + BUMP_SIZE);
-	}
-	else if (key == LEFT)
-	{
-		move[H] = sc->posH - sc->planeH * STEP_SIZE;
-		move[W] = sc->posW - sc->planeW * STEP_SIZE;
-		check[H] = sc->posH - sc->planeH * (STEP_SIZE + BUMP_SIZE);
-		check[W] = sc->posW - sc->planeW * (STEP_SIZE + BUMP_SIZE);
-	}
+    t_vector vector;
+
+    vector.h = h;
+    vector.w = w;
+	return (vector);
 }
 
-void	ft_move(t_screen *sc, int key)
+void	ft_move_forward(t_screen *sc)
 {
-	double	move[2];
-	double	check[2];
+	t_vector move;
+	t_vector check;
 
-	ft_set_step(sc, key, move, check);
-
-	// printf("round: %d %d\n", h, w);
-	// printf("check h : %.50f\n", check[H]);
-	// printf("check w : %.50f\n", check[W]);
-	//if new_pos is in WALL
-	if (sc->map_pointer[(int)check[H] * sc->map_width + (int)check[W]] == WALL)
-	{
-		// printf("WALL!!!\n");
+	move = ft_create_vector(sc->posH + sc->dirH * STEP_SIZE, \
+							sc->posW + sc->dirW * STEP_SIZE);
+	check = ft_create_vector(sc->posH + sc->dirH * (STEP_SIZE + BUMP_SIZE), \
+							sc->posW + sc->dirW * (STEP_SIZE + BUMP_SIZE));
+	if (sc->map_pointer[(int)check.h * sc->map_width + (int)check.w] == WALL)
 		return ;
-	}
-	sc->posH = move[H];
-	sc->posW = move[W];
-	// printf("move h : %.50f\n", move[H]);
-	// printf("move w : %.50f\n", move[W]);
+	sc->posH = move.h;
+	sc->posW = move.w;
+}
+
+void	ft_move_backward(t_screen *sc)
+{
+	t_vector move;
+	t_vector check;
+
+	move = ft_create_vector(sc->posH - sc->dirH * STEP_SIZE, \
+							sc->posW - sc->dirW * STEP_SIZE);
+	check = ft_create_vector(sc->posH - sc->dirH * (STEP_SIZE + BUMP_SIZE), \
+							sc->posW - sc->dirW * (STEP_SIZE + BUMP_SIZE));
+	if (sc->map_pointer[(int)check.h * sc->map_width + (int)check.w] == WALL)
+		return ;
+	sc->posH = move.h;
+	sc->posW = move.w;
+}
+
+void	ft_move_left(t_screen *sc)
+{
+	t_vector move;
+	t_vector check;
+
+	move = ft_create_vector(sc->posH - sc->planeH * STEP_SIZE, \
+							sc->posW - sc->planeW * STEP_SIZE);
+	check = ft_create_vector(sc->posH - sc->planeH * (STEP_SIZE + BUMP_SIZE), \
+							sc->posW - sc->planeW * (STEP_SIZE + BUMP_SIZE));
+	if (sc->map_pointer[(int)check.h * sc->map_width + (int)check.w] == WALL)
+		return ;
+	sc->posH = move.h;
+	sc->posW = move.w;
+}
+
+void	ft_move_right(t_screen *sc)
+{
+	t_vector move;
+	t_vector check;
+
+	move = ft_create_vector(sc->posH + sc->planeH * STEP_SIZE, \
+							sc->posW + sc->planeW * STEP_SIZE);
+	check = ft_create_vector(sc->posH + sc->planeH * (STEP_SIZE + BUMP_SIZE), \
+							sc->posW + sc->planeW * (STEP_SIZE + BUMP_SIZE));
+	if (sc->map_pointer[(int)check.h * sc->map_width + (int)check.w] == WALL)
+		return ;
+	sc->posH = move.h;
+	sc->posW = move.w;
 }
 
 int	deal_key(int key, t_screen *sc)
@@ -246,7 +264,14 @@ int	deal_key(int key, t_screen *sc)
 		red_button (sc);
 	else if (key == UP || key == DOWN || key == LEFT || key == RIGHT)
 	{
-		ft_move(sc, key);
+		if (key == UP)
+			ft_move_forward(sc);
+		else if (key == DOWN)
+			ft_move_backward(sc);
+		else if (key == LEFT)
+			ft_move_left(sc);
+		else
+			ft_move_right(sc);
 		ft_draw_screen(sc);
 	}
 	else if (key == TURN_L || key == TURN_R)

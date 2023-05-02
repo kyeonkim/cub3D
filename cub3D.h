@@ -30,6 +30,12 @@
 # define C_E 0x0330000 //빨강
 # define C_W 0x0535300 //겨자
 
+typedef struct s_vector
+{
+	double	h;
+	double	w;
+} t_vector;
+
 typedef struct s_ray
 {
 	double	camera;
