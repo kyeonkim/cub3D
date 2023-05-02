@@ -1,12 +1,27 @@
 #ifndef CUB3D_H
 # define CUB3D_H
-# define SCREEN_WIDTH 640
-# define SCREEN_HEIGHT 320
-# define DIR_SIZE 3
+
 # include "mlx.h"
 # include <stdlib.h>
 # include <stdio.h>
 # include <math.h>
+
+# define SCREEN_WIDTH 640
+# define SCREEN_HEIGHT 320
+# define STEP_SIZE 0.5
+# define TURN_SIZE (M_PI / 4)
+# define BUMP_SIZE 0.25
+
+# define UP 13
+# define DOWN 1
+# define LEFT 0
+# define RIGHT 2
+# define QUIT 53
+# define TURN_L 123
+# define TURN_R 124
+# define ON_DESTROY 17
+
+# define WALL '1'
 
 
 typedef struct s_img

@@ -103,6 +103,8 @@ void ft_raycasting(t_screen *sc)
 			stepW = 1;
 			sideDistW = (mapW + 1.0 - sc->posW) * deltaDistW;
 		}
+
+
 		hit = 0;
 		while (hit == 0)
 		{
@@ -120,10 +122,10 @@ void ft_raycasting(t_screen *sc)
 			}
 
 			if (sc->map_pointer[mapH * sc->map_width + mapW] == '1')
+			{
 				hit = 1;
-
+			}
 		}
-
 		if (side == 0)
 			perpWallDist = (mapH - sc->posH + (1 - stepH) / 2) / rayDirH;
       	else
@@ -137,24 +139,139 @@ void ft_raycasting(t_screen *sc)
 		int drawEnd = lineHeight / 2 + SCREEN_HEIGHT / 2;
 		if (drawEnd >= SCREEN_HEIGHT)
 			drawEnd = SCREEN_HEIGHT - 1;
-		ft_vetline(sc, w, drawStart, drawEnd, 0x0003300);
+
+		if (camera == 0)
+		{
+			printf("%f, %f, %f, %f\n", sc->dirH, sc->dirW, sc->planeH, sc->planeW);
+			printf("%f, %d\n", perpWallDist, lineHeight);
+			printf("%d, %d\n", drawStart, drawEnd);
+		}
+		if (side)
+			ft_vetline(sc, w, drawStart, drawEnd, 0x0003300);
+		else
+			ft_vetline(sc, w, drawStart, drawEnd, 0x0005300);
 
 		// break;
 		w++;
 	}
 }
 
+int	red_button(t_screen *sc)
+{
+	// mlx_destroy_image(p->mlx, p->bg->img);
+	// mlx_destroy_image(p->mlx, p->wall->img);
+	// mlx_destroy_image(p->mlx, p->cha->img);
+	// mlx_destroy_image(p->mlx, p->door->img);
+	// mlx_destroy_image(p->mlx, p->flower->img);
+	mlx_destroy_window(sc->mlx, sc->win);
+	exit(EXIT_SUCCESS);
+}
+
+void	ft_draw_screen(t_screen *sc)
+{
+	// ray casting__bg =============================
+	ft_set_back_ground(sc, &sc->bg);
+	
+	// ray casting__wall =============================
+	ft_raycasting(sc);
+	mlx_put_image_to_window(sc->mlx, sc->win, sc->bg.img, 0, 0);
+}
+
+void	ft_turn_angle(t_screen *sc, double angle)
+{
+	double	temp_h;
+	double	temp_w;
+	
+	//방향
+	temp_h = sc->dirH * cos(angle) + sc->dirW * -sin(angle);
+	temp_w = sc->dirH * sin(angle) + sc->dirW * cos(angle);
+	sc->dirH = temp_h;
+	sc->dirW = temp_w;
+	//plane
+	temp_h = sc->planeH * cos(angle) + sc->planeW * -sin(angle);
+	temp_w = sc->planeH * sin(angle) + sc->planeW * cos(angle);
+	sc->planeH = temp_h;
+	sc->planeW = temp_w;
+}
+
+void	ft_move(t_screen *sc, double new_h, double new_w)
+{
+	int	h;
+	int	w;
+
+	h = (int)new_h;
+	w = (int)new_w;
+	if (h == new_h && w == new_w)//4 wall check
+	{
+		if (sc->map_pointer[h * sc->map_width + w] == WALL || \
+			sc->map_pointer[h * sc->map_width + w - 1] == WALL || \
+			sc->map_pointer[(h - 1) * sc->map_width + w] == WALL || \
+			sc->map_pointer[(h - 1) * sc->map_width + w - 1] == WALL)
+			return ;
+	}
+	else if (h == new_h)
+	{
+		if (sc->map_pointer[h * sc->map_width + w] == WALL || \
+			sc->map_pointer[(h - 1) * sc->map_width + w] == WALL)
+			return ;
+	}
+	else if (w == new_w)
+	{
+		if (sc->map_pointer[h * sc->map_width + w] == WALL || \
+			sc->map_pointer[h * sc->map_width + w - 1] == WALL)
+			return ;
+	}
+	//if new_pos is in WALL
+	if (sc->map_pointer[(int)(new_h) * sc->map_width + (int)new_w] == WALL)
+		return ;
+	//OK to go
+	sc->posH = new_h;
+	sc->posW = new_w;
+}
+
+int	deal_key(int key, t_screen *sc)
+{
+	if (key == QUIT)
+		red_button (sc);
+	else if (key == UP || key == DOWN || key == LEFT || key == RIGHT)
+	{
+		if (key == UP)
+			ft_move(sc, sc->posH + sc->dirH * STEP_SIZE, sc->posW + sc->dirW * STEP_SIZE);
+		else if (key == DOWN)
+			ft_move(sc, sc->posH - sc->dirH * STEP_SIZE, sc->posW - sc->dirW * STEP_SIZE);
+		else if (key == LEFT)
+			ft_move(sc, sc->posH - sc->planeH * STEP_SIZE, sc->posW - sc->planeW * STEP_SIZE);
+		else
+			ft_move(sc, sc->posH + sc->planeH * STEP_SIZE, sc->posW + sc->planeW * STEP_SIZE);
+		ft_draw_screen(sc);
+	}
+	else if (key == TURN_L || key == TURN_R)
+	{
+		if (key == TURN_L)
+			ft_turn_angle(sc, TURN_SIZE);
+		else
+			ft_turn_angle(sc, -TURN_SIZE);
+		ft_draw_screen(sc);
+	}
+	return (0);
+}
 
 int	main(void)
 {
 	// temp data =============================
-	char map[] = "111111111110000000011000010001100000000110N000000110000000011111111111";
+	char map[] = "1111111001100011000111111";
+	// 11111
+	// 11001
+	// 10N01
+	// 10001
+	// 11111
+	// char map[] = "111111111110000000011000010001100000000110N000000110000000011111111111";
 	// map = {
 	// 	1111111111
 	// 	1000000001
 	// 	1000010001
 	// 	1000000001
-	// 	10N0000001
+	// 	10000N0001
 	// 	1000000001
 	// 	1111111111
 	// }
@@ -162,13 +279,15 @@ int	main(void)
 	
 	screen.C = 0x0024BED5;
 	screen.F = 0x0020BD3A;
-	screen.map_width = 10;
-	screen.map_height = 7;
+	// screen.map_width = 10;
+	// screen.map_height = 7;
+	screen.map_width = 5;
+	screen.map_height = 5;
 	screen.map_pointer = map;
 	
 	//default position
-	screen.posH = 5.5; 	// idx % map_width
-	screen.posW = 5.5;	// idx / map_width
+	screen.posH = 2.5; 	// idx % map_width
+	screen.posW = 2.5;	// idx / map_width
   	screen.dirH = -1;
 	screen.dirW = 0;
   	screen.planeH = 0;
@@ -187,13 +306,10 @@ int	main(void)
 		//에러 출력 필요
 		exit(1);
 	}
-	
-	// ray casting__bg =============================
-	ft_set_back_ground(&screen, &screen.bg);
-	
-	// ray casting__wall =============================
-	ft_raycasting(&screen);
-	mlx_put_image_to_window(screen.mlx, screen.win, screen.bg.img, 0, 0);
-	// ray casting__move&&turn =============================
+	ft_draw_screen(&screen);
+	// (hook) ray casting__move&&turn =============================
+	mlx_key_hook(screen.win, deal_key, &screen);
+	mlx_hook(screen.win, ON_DESTROY, 0, red_button, &screen);
+	//print screen
 	mlx_loop(screen.mlx);
 }
