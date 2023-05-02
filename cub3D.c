@@ -120,11 +120,8 @@ void ft_raycasting(t_screen *sc)
 				mapW += stepW;
 				side = 1;
 			}
-
 			if (sc->map_pointer[mapH * sc->map_width + mapW] == '1')
-			{
 				hit = 1;
-			}
 		}
 		if (side == 0)
 			perpWallDist = (mapH - sc->posH + (1 - stepH) / 2) / rayDirH;
@@ -146,12 +143,20 @@ void ft_raycasting(t_screen *sc)
 			printf("%f, %d\n", perpWallDist, lineHeight);
 			printf("%d, %d\n", drawStart, drawEnd);
 		}
-		if (side)
-			ft_vetline(sc, w, drawStart, drawEnd, 0x0003300);
-		else
-			ft_vetline(sc, w, drawStart, drawEnd, 0x0005300);
-
-		// break;
+		if (side)//east~west
+		{
+			if (rayDirW > 0)//east
+				ft_vetline(sc, w, drawStart, drawEnd, C_E);
+			else//west
+				ft_vetline(sc, w, drawStart, drawEnd, C_W);
+		}
+		else//north~south
+		{
+			if (rayDirH > 0)//south
+				ft_vetline(sc, w, drawStart, drawEnd, C_S);
+			else//north
+				ft_vetline(sc, w, drawStart, drawEnd, C_N);
+		}
 		w++;
 	}
 }
@@ -259,12 +264,16 @@ int	deal_key(int key, t_screen *sc)
 int	main(void)
 {
 	// temp data =============================
-	char map[] = "1111111001100011000111111";
-	// 11111
-	// 11001
-	// 10N01
-	// 10001
-	// 11111
+	// char map[] = "1111111001100011000111111";
+	char map[] = "1111111100000110000011001001100000110000011111111";
+	// 1111111
+	// 1000001
+	// 1000001
+	// 1001001
+	// 1000001
+	// 100N001
+	// 1111111
+
 	// char map[] = "111111111110000000011000010001100000000110N000000110000000011111111111";
 	// map = {
 	// 	1111111111
@@ -281,13 +290,13 @@ int	main(void)
 	screen.F = 0x0020BD3A;
 	// screen.map_width = 10;
 	// screen.map_height = 7;
-	screen.map_width = 5;
-	screen.map_height = 5;
+	screen.map_width = 7;
+	screen.map_height = 7;
 	screen.map_pointer = map;
 	
 	//default position
-	screen.posH = 2.5; 	// idx % map_width
-	screen.posW = 2.5;	// idx / map_width
+	screen.posH = 5.5; 	// idx % map_width
+	screen.posW = 3.5;	// idx / map_width
   	screen.dirH = -1;
 	screen.dirW = 0;
   	screen.planeH = 0;
