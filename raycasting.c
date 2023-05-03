@@ -50,7 +50,7 @@ void	ft_check_hit(t_screen *sc, t_ray *ray)
 			ray->mapW += ray->stepW;
 			ray->side = 1;
 		}
-		if (sc->map_pointer[ray->mapH * sc->map_width + ray->mapW] == '1')
+		if (sc->map[ray->mapH * sc->map_w + ray->mapW] == '1')
 			ray->hit = 1;
 	}
 }
