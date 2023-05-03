@@ -1,6 +1,6 @@
 NAME = cub3D
 
-SRCS = cub3D.c
+SRCS = cub3D.c raycasting.c
 
 OBJS = $(SRCS:.c=.o)
 

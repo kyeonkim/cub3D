@@ -22,8 +22,8 @@
 # define ON_DESTROY 17
 
 # define WALL '1'
-# define H		0
-# define W		1
+# define PLUS 1
+# define MINUS -1
 
 # define C_N 0x0003353 //파랑
 # define C_S 0x0005300 //초록
@@ -38,20 +38,19 @@ typedef struct s_vector
 
 typedef struct s_ray
 {
-	double	camera;
-	double	rayDirH;
-	double	rayDirW;
-	int		mapH;
-	int		mapW;
-	double	sideDistH;
-    double	sideDistW;
-	double	deltaDistH;
-    double	deltaDistW;
-	double	perpWallDist;
-	int		stepH;
-    int		stepW;
-	int		hit;
-    int		side;
+	double		camera;
+	t_vector	rayDir;
+	int			mapH;
+	int			mapW;
+	int			stepH;
+    int			stepW;
+	t_vector	sideDist;
+	t_vector	deltaDist;
+	double		perpWallDist;
+	int			hit;
+    int			side;
+	int			drawStart;
+	int			drawEnd;
 } t_ray;
 
 typedef struct s_img
@@ -69,24 +68,30 @@ typedef struct s_img
 
 typedef struct s_screen
 {
-    int		map_width;
-	int		map_height;
-	char	*map_pointer;
-	t_img	bg;
-	t_img	NO;
-	t_img	SO;
-	t_img	EA;
-	t_img	WE;
-	int		F;
-	int		C;
-    void	*mlx;
-	void	*win;
-	double	posH;
-	double	posW;
-	double	dirH;
-	double	dirW;
-	double	planeH;
-	double	planeW;
+    int			map_width;
+	int			map_height;
+	char		*map_pointer;
+	t_img		bg;
+	t_img		NO;
+	t_img		SO;
+	t_img		EA;
+	t_img		WE;
+	int			F;
+	int			C;
+    void		*mlx;
+	void		*win;
+	t_vector	pos;
+	t_vector	dir;
+	t_vector	plane;
 } t_screen;
+
+void	my_mlx_pixel_put(t_img *data, int w, int h, int color);
+void	ft_draw_back_ground(t_img *bg, int h, int color);
+void	ft_set_back_ground(t_screen *screen, t_img *bg);
+void	ft_vetline(t_screen *sc, int w, int start, int end, int color);
+void ft_raycasting(t_screen *sc);
+int	red_button(t_screen *sc);
+void	ft_draw_screen(t_screen *sc);
+void ft_raycasting(t_screen *sc);
 
 #endif
