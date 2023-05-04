@@ -91,6 +91,25 @@ void	ft_draw_wall(t_screen *sc, t_ray *ray, int w)
 	}
 }
 
+t_ray	ft_get_raydist(t_screen *sc, int sign, t_vector *dir)
+{
+	t_ray	x_ray;
+
+	x_ray.rayDir = (t_vector){dir->h * sign, dir->w * sign};
+	x_ray.mapH = (int)sc->pos.h;
+	x_ray.mapW = (int)sc->pos.w;
+	x_ray.deltaDist = (t_vector)
+	{sqrt(1 + pow(x_ray.rayDir.w, 2) / pow(x_ray.rayDir.h, 2)),
+	sqrt(1 + pow(x_ray.rayDir.h, 2) / pow(x_ray.rayDir.w, 2))};
+	ft_ray_init(sc, &x_ray);
+	ft_check_hit(sc, &x_ray);
+	x_ray.sideDist.h -= x_ray.deltaDist.h;
+	x_ray.sideDist.w -= x_ray.deltaDist.w;
+	printf("deltaDist : %f %f\n",x_ray.deltaDist.h, x_ray.deltaDist.w);
+	printf("sideDist : %f %f\n",x_ray.sideDist.h, x_ray.sideDist.w);
+	return (x_ray);
+}
+
 void ft_raycasting(t_screen *sc)
 {
 	int w = 0;

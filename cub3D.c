@@ -72,16 +72,18 @@ void	ft_turn_angle(t_screen *sc, double angle)
 void	ft_move(t_screen *sc, int sign, t_vector *obj)
 {
 	t_vector move;
-	t_vector check;
+	t_ray	ray;
+	double	dis_check;
 
 	move = (t_vector){sc->pos.h + sign * obj->h * STEP_SIZE,
 						sc->pos.w + sign * obj->w * STEP_SIZE};
-	check = (t_vector){sc->pos.h + sign * obj->h * (STEP_SIZE + BUMP_SIZE),
-						sc->pos.w + sign * obj->w * (STEP_SIZE + BUMP_SIZE)};
-	if (sc->map[(int)check.h * sc->map_w + (int)check.w] == WALL)
-		return ;
-	sc->pos.h = move.h;
-	sc->pos.w = move.w;
+	ray = ft_get_raydist(sc, sign, obj);
+	dis_check = STEP_SIZE + BUMP_SIZE;
+	if ((ray.side && ray.sideDist.w > dis_check) || (!ray.side && ray.sideDist.h > dis_check))
+	{
+		sc->pos.h = move.h;
+		sc->pos.w = move.w;
+	}
 }
 
 int	deal_key(int key, t_screen *sc)

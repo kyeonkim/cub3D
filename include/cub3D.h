@@ -136,6 +136,7 @@ void	ft_raycasting(t_screen *sc);
 void	ft_turn_angle(t_screen *sc, double angle);
 void	ft_move(t_screen *sc, int sign, t_vector *obj);
 int		deal_key(int key, t_screen *sc);
+t_ray	ft_get_raydist(t_screen *sc, int sign, t_vector *dir);
 // parsing
 void	ft_check_file(t_screen *sc, char *file);
 // cub3D_utils.c
