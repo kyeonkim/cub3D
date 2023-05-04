@@ -2,7 +2,7 @@ NAME = libft.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 SRCS = get_next_line.c get_next_line_utils.c ft_split.c ft_memset.c ft_strlen.c \
-		ft_strncmp.c
+		ft_strncmp.c ft_isdigit.c ft_strdup.c ft_memcmp.c
 OBJS = $(SRCS:.c=.o)
 
 $(NAME) : $(OBJS)

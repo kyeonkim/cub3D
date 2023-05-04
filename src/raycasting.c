@@ -1,6 +1,6 @@
 #include "cub3D.h"
 
-void	ft_vetline(t_screen *sc, int w, int start, int end, int color)
+void	ft_verline(t_screen *sc, int w, int start, int end, int color)
 {
 	while (start < end)
 	{
@@ -78,16 +78,16 @@ void	ft_draw_wall(t_screen *sc, t_ray *ray, int w)
 	if (ray->side)
 	{
 		if (ray->rayDir.w > 0)
-			ft_vetline(sc, w, ray->drawStart, ray->drawEnd, C_E);
+			ft_verline(sc, w, ray->drawStart, ray->drawEnd, C_E);
 		else
-			ft_vetline(sc, w, ray->drawStart, ray->drawEnd, C_W);
+			ft_verline(sc, w, ray->drawStart, ray->drawEnd, C_W);
 	}
 	else
 	{
 		if (ray->rayDir.h > 0)
-			ft_vetline(sc, w, ray->drawStart, ray->drawEnd, C_S);
+			ft_verline(sc, w, ray->drawStart, ray->drawEnd, C_S);
 		else
-			ft_vetline(sc, w, ray->drawStart, ray->drawEnd, C_N);
+			ft_verline(sc, w, ray->drawStart, ray->drawEnd, C_N);
 	}
 }
 

@@ -1,11 +1,13 @@
 NAME = cub3D
 
-SRCS = cub3D.c raycasting.c
+SRCS = cub3D.c src/raycasting.c src/ft_cub_atoi.c src/bfs.c src/build_map.c \
+		src/check_element.c src/check_map.c src/cub3D_utils.c \
+		src/list.c
 
 OBJS = $(SRCS:.c=.o)
 
 CC = cc
-CFLAGS = -Wall -Werror -Wextra
+CFLAGS = -g -Wall -Werror -Wextra #-fsanitize=address -g3
 INCLUDE = -I /usr/local/include
 LIBR = -L /usr/local/lib
 MLXFLAGS = -lmlx -framework OpenGL -framework AppKit
