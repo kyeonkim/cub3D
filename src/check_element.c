@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:29:25 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 15:50:24 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/06 16:16:05 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,8 +73,10 @@ void	ft_element(int fd, t_screen *sc)
 			ft_error(WRONG_MAP);
 		if (ft_finish_element(check_element))
 			break ;
+		ft_free(sp_str);
 		free(line);
 	}
+	ft_free(sp_str);
 	free(line);
 }
 
@@ -90,13 +92,13 @@ int	ft_finish_element(int *check_element)
 void	ft_set_element(t_screen *sc, int i, char *value)
 {
 	if (i == NO)
-		sc->no.addr = value;
+		sc->no.addr = ft_strdup(value);
 	else if (i == SO)
-		sc->so.addr = value;
+		sc->so.addr = ft_strdup(value);
 	else if (i == EA)
-		sc->ea.addr = value;
+		sc->ea.addr = ft_strdup(value);
 	else if (i == WE)
-		sc->we.addr = value;
+		sc->we.addr = ft_strdup(value);
 	else if (i == F)
 		sc->f = ft_get_color(value);
 	else if (i == C)

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:27:17 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 15:46:45 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/06 16:20:05 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -158,9 +158,10 @@ void	ft_set_back_ground(t_screen *sc, t_img *bg);
 // cub3D.c
 void	ft_check_file(t_screen *sc, char *file);
 void	ft_draw_screen(t_screen *sc);
-// cub3D_utils.c
-int		ft_get_color(char *rgb);
 void	ft_error(char *msg);
+// cub3D_utils.c
+void	ft_free(char **strs);
+int		ft_get_color(char *rgb);
 int		ft_check_map_name(char *name);
 int		ft_split_len(char **sp_str);
 int		ft_check_emety_line(char *line);

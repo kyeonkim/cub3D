@@ -6,18 +6,11 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:29:34 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 15:47:07 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/06 16:19:55 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3D.h"
-
-void	ft_error(char *msg)
-{
-	printf("Error\n");
-	printf("%s\n", msg);
-	exit(ERROR);
-}
 
 int	ft_check_map_name(char *name)
 {
@@ -76,5 +69,19 @@ int	ft_get_color(char *rgb)
 		color |= value << ((2 - i) * 8);
 		i++;
 	}
+	ft_free(color_value);
 	return (color);
+}
+
+void	ft_free(char **strs)
+{
+	int		i;
+
+	i = 0;
+	while (strs[i])
+	{
+		free(strs[i]);
+		i++;
+	}
+	free(strs);
 }

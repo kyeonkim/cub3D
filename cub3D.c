@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:30:12 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 15:30:57 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/06 16:19:23 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,14 @@ int	main(int argc, char **argv)
 	mlx_hook(sc.win, 2, 0, deal_key, &sc);
 	mlx_hook(sc.win, ON_DESTROY, 0, ft_red_button, &sc);
 	mlx_loop(sc.mlx);
+	return (SUCCESS);
+}
+
+void	ft_error(char *msg)
+{
+	printf("Error\n");
+	printf("%s\n", msg);
+	exit(ERROR);
 }
 
 void	ft_draw_screen(t_screen *sc)
