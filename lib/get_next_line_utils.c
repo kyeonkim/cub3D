@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/08/18 15:52:28 by kyeonkim          #+#    #+#             */
-/*   Updated: 2022/11/15 11:26:07 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/06 15:31:42 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "get_next_line.h"
 
 size_t	gnl_strlen(const char *s)
@@ -62,8 +63,8 @@ char	*gnl_strjoin(char *s1, char *s2)
 
 	if (!s1)
 		return (gnl_strdup(s2));
-	str = (char *) malloc (sizeof(char) * 
-			((gnl_strlen(s1) + gnl_strlen(s2) + 1)));
+	str = (char *) malloc (sizeof(char)
+			* ((gnl_strlen(s1) + gnl_strlen(s2) + 1)));
 	if (!str)
 		return (0);
 	p = str;

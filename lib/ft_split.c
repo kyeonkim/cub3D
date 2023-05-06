@@ -1,5 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/05/06 15:28:24 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/05/06 15:30:43 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "lib.h"
-#include <stdio.h>
 
 static char	**ft_new_strs(char **strs, const char *s, char c, int word_count);
 static char	*ft_strndup(const char *s, size_t n);

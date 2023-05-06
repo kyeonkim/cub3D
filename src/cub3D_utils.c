@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3D_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/05/06 15:29:34 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/05/06 15:47:07 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3D.h"
 
 void	ft_error(char *msg)
@@ -7,7 +19,7 @@ void	ft_error(char *msg)
 	exit(ERROR);
 }
 
-int		ft_check_map_name(char *name)
+int	ft_check_map_name(char *name)
 {
 	int	i;
 
@@ -17,7 +29,7 @@ int		ft_check_map_name(char *name)
 	return (SUCCESS);
 }
 
-int		ft_split_len(char **sp_str)
+int	ft_split_len(char **sp_str)
 {
 	int		len;
 
@@ -29,7 +41,7 @@ int		ft_split_len(char **sp_str)
 	return (len);
 }
 
-int		ft_check_emety_line(char *line)
+int	ft_check_emety_line(char *line)
 {
 	int		i;
 
@@ -44,7 +56,7 @@ int		ft_check_emety_line(char *line)
 	return (1);
 }
 
-int		ft_get_color(char *rgb)
+int	ft_get_color(char *rgb)
 {
 	char	**color_value;
 	int		value;
@@ -61,7 +73,7 @@ int		ft_get_color(char *rgb)
 		value = ft_cub_atoi(color_value[i]);
 		if (value == -1)
 			ft_error(WRONG_MAP);
-		color |= value<<((2 - i) * 8);
+		color |= value << ((2 - i) * 8);
 		i++;
 	}
 	return (color);

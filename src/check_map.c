@@ -1,22 +1,39 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_map.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/05/06 15:47:41 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/05/06 15:49:04 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3D.h"
 
-int		ft_check_image(t_screen *sc)
+int	ft_create_image(t_screen *sc, t_img *nsew)
 {
-	//n
-	sc->no.img = mlx_xpm_file_to_image(sc->mlx, sc->no.addr, &(sc->no.w), &(sc->no.h));
-	if (!(sc->no.img))
+	nsew->img = \
+		mlx_xpm_file_to_image(sc->mlx, nsew->addr, &(nsew->w), &(nsew->h));
+	if (!(nsew->img))
 		return (ERROR);
-	//s
-	sc->so.img = mlx_xpm_file_to_image(sc->mlx, sc->so.addr, &(sc->so.w), &(sc->so.h));
-	if (!(sc->so.img))
+	nsew->data = (unsigned int *)mlx_get_data_addr(nsew->img, &(nsew->bp), \
+				&(nsew->line), &(nsew->endian));
+	if (!(nsew->data))
 		return (ERROR);
-	//e
-	sc->ea.img = mlx_xpm_file_to_image(sc->mlx, sc->ea.addr, &(sc->ea.w), &(sc->ea.h));
-	if (!(sc->ea.img))
+	return (SUCCESS);
+}
+
+int	ft_check_image(t_screen *sc)
+{
+	if (ft_create_image(sc, &sc->no))
 		return (ERROR);
-	//w
-	sc->we.img = mlx_xpm_file_to_image(sc->mlx, sc->we.addr, &(sc->we.w), &(sc->we.h));
-	if (!(sc->we.img))
+	if (ft_create_image(sc, &sc->so))
+		return (ERROR);
+	if (ft_create_image(sc, &sc->ea))
+		return (ERROR);
+	if (ft_create_image(sc, &sc->we))
 		return (ERROR);
 	return (SUCCESS);
 }
@@ -28,9 +45,8 @@ void	ft_check_map(t_screen *sc, char *map)
 	i = 0;
 	while (map[i])
 	{
-		//update pos, dir, plane
 		if (map[i] == 'N' || map[i] == 'S' || map[i] == 'E' || map[i] == 'W')
-			ft_set_start_vector(sc, i);//이 안에서 캐릭터 중복체크도 해야함!
+			ft_set_start_vector(sc, i);
 		else if (!(map[i] == WALL || map[i] == FLOOR || map[i] == ' '))
 			ft_error(WRONG_MAP);
 		i++;

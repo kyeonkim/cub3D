@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kyeonkim <kyeonkim@student.42seoul.>       +#+  +:+       +#+        */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/08/18 14:56:30 by kyeonkim          #+#    #+#             */
-/*   Updated: 2022/11/15 12:23:00 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/06 15:29:04 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "get_next_line.h"
 
 static void	*gnl_calloc(size_t count, size_t size)

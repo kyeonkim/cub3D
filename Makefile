@@ -1,8 +1,20 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2023/05/06 15:32:20 by kyeonkim          #+#    #+#              #
+#    Updated: 2023/05/06 15:32:21 by kyeonkim         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 NAME = cub3D
 
 SRCS = cub3D.c src/raycasting.c src/ft_cub_atoi.c src/bfs.c src/build_map.c \
 		src/check_element.c src/check_map.c src/cub3D_utils.c \
-		src/list.c
+		src/list.c src/draw.c src/hook.c
 
 OBJS = $(SRCS:.c=.o)
 

@@ -1,8 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_element.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/05/06 15:29:25 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/05/06 15:50:24 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3D.h"
 
-
-
-char 	*ft_empty_line_push(int fd)
+char	*ft_empty_line_push(int fd)
 {
 	char	*line;
 
@@ -11,14 +21,15 @@ char 	*ft_empty_line_push(int fd)
 		line = get_next_line(fd);
 		if (!line)
 			ft_error(WRONG_MAP);
-		if (ft_check_emety_line(line))//빈 line인지 체크
-			continue;
+		if (ft_check_emety_line(line))
+			continue ;
 		else
 			return (line);
 	}
 }
 
-int		ft_identifier(t_screen *sc, char **sp_str, int *check_element, const char element[6][3])
+int	ft_identifier(t_screen *sc, char **sp_str, int *check_element, \
+	const char element[6][3])
 {
 	int	i;
 
@@ -53,21 +64,21 @@ void	ft_element(int fd, t_screen *sc)
 		line = get_next_line(fd);
 		if (!line)
 			ft_error(WRONG_MAP);
-		if (ft_check_emety_line(line))//빈 line인지 체크
-			continue;
+		if (ft_check_emety_line(line))
+			continue ;
 		sp_str = ft_split(line, ' ');
-		if (ft_split_len(sp_str) != 2)//char** 도막 개수 세기
+		if (ft_split_len(sp_str) != 2)
 			ft_error(WRONG_MAP);
-		if (ft_identifier(sc, sp_str, check_element, element))//id 체크 및 옳은 경우 업데이트
+		if (ft_identifier(sc, sp_str, check_element, element))
 			ft_error(WRONG_MAP);
-		if (ft_finish_element(check_element))//6 element collect 여부 확인
+		if (ft_finish_element(check_element))
 			break ;
 		free(line);
 	}
 	free(line);
 }
 
-int		ft_finish_element(int *check_element)
+int	ft_finish_element(int *check_element)
 {
 	if (check_element[0] == 1 && check_element[1] == 1
 		&& check_element[2] == 1 && check_element[3] == 1

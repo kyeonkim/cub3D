@@ -1,10 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   build_map.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/05/06 15:29:17 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/05/06 15:49:06 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3D.h"
 
 void	ft_map_free(t_list *map_data)
 {
 	t_list	*t;
 
-	while(map_data)
+	while (map_data)
 	{
 		t = map_data;
 		map_data = map_data->next;
@@ -34,7 +46,7 @@ void	ft_set_start_vector(t_screen *sc, int i)
 		sc->dir.w = -1;
 		sc->plane.h = -0.66;
 	}
-	else//East
+	else
 	{
 		sc->dir.w = 1;
 		sc->plane.h = 0.66;
@@ -42,12 +54,12 @@ void	ft_set_start_vector(t_screen *sc, int i)
 	sc->map[i] = '0';
 }
 
-void	ft_put_map_data(char* map, char *data, int start)
+void	ft_put_map_data(char *map, char *data, int start)
 {
 	int	i;
 
 	i = -1;
-	while(data[++i])
+	while (data[++i])
 	{
 		if (data[i] == '\n')
 			break ;
@@ -74,7 +86,7 @@ char	*ft_create_map(t_screen *sc, t_list *map_data)
 		p = p->next;
 	}
 	map[sc->map_h * sc->map_w] = '\0';
-	ft_map_free(map_data); //lst, data 둘 다 free 필요
+	ft_map_free(map_data);
 	return (map);
 }
 
@@ -98,6 +110,6 @@ t_list	*ft_set_map(int fd, t_screen *sc, char *line)
 		free(line);
 		line = get_next_line(fd);
 	}
-	free(line);//eof일 경우
+	free(line);
 	return (map_data);
 }

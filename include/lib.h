@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   lib.h                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/05/06 15:27:29 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/05/06 15:28:41 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef LIB_H
 # define LIB_H
-#include <stdlib.h>
+# include <stdlib.h>
 
 size_t	ft_strlen(const char *s);
 void	*ft_memset(void *b, int c, size_t len);

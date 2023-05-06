@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bfs.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/05/06 15:29:12 by kyeonkim          #+#    #+#             */
+/*   Updated: 2023/05/06 15:47:29 by kyeonkim         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3D.h"
 
 void	ft_bfs(t_screen *sc, t_deque **deque, char *map)
@@ -8,16 +20,12 @@ void	ft_bfs(t_screen *sc, t_deque **deque, char *map)
 	if (map[cur] == VISIT)
 		return ;
 	map[cur] = VISIT;
-	//up
 	if (cur - sc->map_w >= 0)
 		ft_bfs_move(deque, map, cur - sc->map_w);
-	//down
 	if (cur + sc->map_w < sc->map_h * sc->map_w)
 		ft_bfs_move(deque, map, cur + sc->map_w);
-	//lelt
 	if (cur % sc->map_w != 0)
 		ft_bfs_move(deque, map, cur - 1);
-	//right
 	if ((cur + 1) % sc->map_w != 0)
 		ft_bfs_move(deque, map, cur + 1);
 }
