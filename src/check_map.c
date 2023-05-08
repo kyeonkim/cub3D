@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:47:41 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/08 17:35:14 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/08 21:39:27 by juhoh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	ft_isvaild_map(t_screen *sc, char *map)
 		if (map[i] == FLOOR || map[(sc->map_h - 1) * sc->map_w + i] == FLOOR)
 			ft_error(WRONG_MAP);
 	i = -1;
-	while (++i < sc->map_h * sc->map_w)
+	while (++i < sc->map_h)
 		if (map[i * sc->map_w] == FLOOR \
 			|| map[i * sc->map_w + sc->map_w - 1] == FLOOR)
 			ft_error(WRONG_MAP);
