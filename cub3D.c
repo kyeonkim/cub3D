@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:30:12 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 16:19:23 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/08 12:46:08 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ int	main(int argc, char **argv)
 		ft_error(INVALID_ARGUMENT);
 	if (ft_check_map_name(argv[1]))
 		ft_error(INVALID_ARGUMENT);
+	ft_memset(&sc, 0, sizeof(t_screen));
 	ft_check_file(&sc, argv[1]);
 	sc.win = mlx_new_window(sc.mlx, SCREEN_WIDTH, SCREEN_HEIGHT, "cub3D");
 	if (!sc.win)
@@ -53,7 +54,6 @@ void	ft_check_file(t_screen *sc, char *file)
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
 		ft_error(INVALID_ARGUMENT);
-	ft_memset(sc, 0, sizeof(t_screen));
 	ft_element(fd, sc);
 	map_data = ft_set_map(fd, sc, ft_empty_line_push(fd));
 	close(fd);

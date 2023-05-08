@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:29:17 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 15:49:06 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/08 12:41:23 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,23 +33,23 @@ void	ft_set_start_vector(t_screen *sc, int i)
 	sc->pos.w = i % sc->map_w + 0.5;
 	if (sc->map[i] == 'N')
 	{
-		sc->dir.h = -1;
-		sc->plane.w = 0.66;
+		sc->dir.h = -DIR_SIZE;
+		sc->plane.w = PLANE_SIZE;
 	}
 	else if (sc->map[i] == 'S')
 	{
-		sc->dir.h = 1;
-		sc->plane.w = -0.66;
+		sc->dir.h = DIR_SIZE;
+		sc->plane.w = -PLANE_SIZE;
 	}
 	else if (sc->map[i] == 'W')
 	{
-		sc->dir.w = -1;
-		sc->plane.h = -0.66;
+		sc->dir.w = -DIR_SIZE;
+		sc->plane.h = -PLANE_SIZE;
 	}
 	else
 	{
-		sc->dir.w = 1;
-		sc->plane.h = 0.66;
+		sc->dir.w = DIR_SIZE;
+		sc->plane.h = PLANE_SIZE;
 	}
 	sc->map[i] = '0';
 }

@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:27:17 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 16:20:05 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/08 12:41:37 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@
 # define SCREEN_HEIGHT 640
 # define STEP_SIZE 0.2
 # define BUMP_SIZE 0.2
+# define DIR_SIZE 1
+# define PLANE_SIZE 1
 
 # define UP 13
 # define DOWN 1
