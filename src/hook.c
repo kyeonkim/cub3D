@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:29:53 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 15:39:51 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/08 16:49:06 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,19 +41,16 @@ void	ft_turn_angle(t_screen *sc, int sign)
 
 void	ft_move(t_screen *sc, int sign, t_vector *obj)
 {
-	t_vector	move;
 	t_ray		ray;
 	double		dis_check;
 
-	move = (t_vector){sc->pos.h + sign * obj->h * STEP_SIZE, \
-						sc->pos.w + sign * obj->w * STEP_SIZE};
 	ray = ft_get_raydist(sc, sign, obj);
 	dis_check = STEP_SIZE + BUMP_SIZE;
 	if ((ray.side && ray.side_dist.w > dis_check) || \
 		(!ray.side && ray.side_dist.h > dis_check))
 	{
-		sc->pos.h = move.h;
-		sc->pos.w = move.w;
+		sc->pos.h = sc->pos.h + sign * obj->h * STEP_SIZE;
+		sc->pos.w = sc->pos.w + sign * obj->w * STEP_SIZE;
 	}
 }
 

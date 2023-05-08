@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:29:40 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 15:46:28 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/08 16:54:23 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,11 @@ void	ft_set_back_ground(t_screen *sc, t_img *bg)
 	int	h;
 
 	bg->img = mlx_new_image(sc->mlx, SCREEN_WIDTH, SCREEN_HEIGHT);
+	if (!(bg->img))
+		ft_error(MLX_ERROR);
 	bg->addr = mlx_get_data_addr(bg->img, &bg->bp, &bg->line, &bg->endian);
+	if (!(bg->addr))
+		ft_error(MLX_ERROR);
 	h = 0;
 	while (h < SCREEN_HEIGHT)
 	{

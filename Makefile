@@ -6,7 +6,7 @@
 #    By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/05/06 15:32:20 by kyeonkim          #+#    #+#              #
-#    Updated: 2023/05/06 15:58:14 by kyeonkim         ###   ########.fr        #
+#    Updated: 2023/05/08 16:55:54 by kyeonkim         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,7 +19,7 @@ SRCS = cub3D.c src/raycasting.c src/ft_cub_atoi.c src/bfs.c src/build_map.c \
 OBJS = $(SRCS:.c=.o)
 
 CC = cc
-CFLAGS = -g -Wall -Werror -Wextra
+CFLAGS = -Wall -Werror -Wextra
 INCLUDE = -I /usr/local/include
 LIBR = -L /usr/local/lib
 MLXFLAGS = -lmlx -framework OpenGL -framework AppKit
