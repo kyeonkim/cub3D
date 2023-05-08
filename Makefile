@@ -6,7 +6,7 @@
 #    By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/05/06 15:32:20 by kyeonkim          #+#    #+#              #
-#    Updated: 2023/05/08 16:55:54 by kyeonkim         ###   ########.fr        #
+#    Updated: 2023/05/08 18:46:14 by kyeonkim         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,8 +24,8 @@ INCLUDE = -I /usr/local/include
 LIBR = -L /usr/local/lib
 MLXFLAGS = -lmlx -framework OpenGL -framework AppKit
 
-LIBFT = ./lib/libft.a
-LIB_DIR = ./lib
+LIBFT = ./libft/libft.a
+LIB_DIR = ./libft
 
 all:	$(NAME)
 
