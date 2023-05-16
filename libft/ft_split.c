@@ -6,7 +6,7 @@
 /*   By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/05/06 15:28:24 by kyeonkim          #+#    #+#             */
-/*   Updated: 2023/05/06 15:30:43 by kyeonkim         ###   ########.fr       */
+/*   Updated: 2023/05/16 14:06:58 by kyeonkim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@ char	**ft_split(char const *s, char c)
 	char	**strs;
 	int		word_count;
 
-	if (*s == c || s[ft_strlen(s) - 1] == c)
-		return (NULL);
 	word_count = ft_word_count(s, c);
 	strs = (char **) malloc ((word_count + 1) * sizeof(char *));
 	if (!strs)

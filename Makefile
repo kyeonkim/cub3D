@@ -6,7 +6,7 @@
 #    By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/05/06 15:32:20 by kyeonkim          #+#    #+#              #
-#    Updated: 2023/05/08 18:46:14 by kyeonkim         ###   ########.fr        #
+#    Updated: 2023/05/16 14:08:49 by kyeonkim         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,8 +44,9 @@ clean:
 	make -C $(LIB_DIR) clean
 	rm -rf $(OBJS)
 
-fclean:	clean
+fclean:
 	make -C $(LIB_DIR) fclean
+	make clean
 	rm -rf $(NAME)
 
 re:

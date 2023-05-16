@@ -1,3 +1,15 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: kyeonkim <kyeonkim@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2023/05/16 14:10:55 by kyeonkim          #+#    #+#              #
+#    Updated: 2023/05/16 14:11:00 by kyeonkim         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 NAME = libft.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
@@ -16,9 +28,12 @@ all: $(NAME)
 clean:
 	rm -f $(OBJS)
 
-fclean: clean
+fclean: 
+	make clean
 	rm -f $(NAME)
 
-re:	fclean all
+re:
+	make fclean
+	make all
 
 .PHONY: all clean fclean re
